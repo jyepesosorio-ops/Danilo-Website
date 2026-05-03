@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020204" />
   <title>Danilo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
   <script type="importmap">
   {
@@ -18,27 +19,67 @@
   </script>
 </head>
 <body>
-  <canvas id="c"></canvas>
+  <canvas id="c" aria-hidden="true"></canvas>
 
-  <!-- CSS post-processing layers -->
-  <div id="grain"></div>
-  <div id="vignette"></div>
-  <div id="chromatic"></div>
-
-  <!-- Custom cursor -->
-  <div id="cursor"></div>
-
-  <!-- Portfolio UI — bottom center -->
-  <div id="ui">
-    <p id="artist">DANILO</p>
-    <p id="concepts">consciousness&nbsp;&middot;&nbsp;fractals&nbsp;&middot;&nbsp;intelligence&nbsp;&middot;&nbsp;life</p>
-    <nav id="shape-nav" aria-label="Shape selector">
-      <button class="dot active" data-idx="0" aria-label="Hopf Fibration"></button>
-      <button class="dot"        data-idx="1" aria-label="Klein Bottle"></button>
-      <button class="dot"        data-idx="2" aria-label="Trefoil Knot"></button>
-    </nav>
-    <p id="shape-label">HOPF FIBRATION</p>
+  <div id="image-reveal" aria-hidden="true">
+    <img src="cd823b61-05d2-4c20-b516-32d1cb2ca9b6.jpg" alt="" />
   </div>
+
+  <div id="grain" aria-hidden="true"></div>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="edge-light" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <main id="scroll-stage" aria-label="Danilo interactive portfolio">
+    <section class="chapter" id="origin" data-label="Origin" data-form="Hopf Fibration">
+      <p>Begin</p>
+    </section>
+    <section class="chapter" id="structure" data-label="Structure" data-form="Klein Bottle">
+      <p>Topology</p>
+    </section>
+    <section class="chapter" id="signal" data-label="Signal" data-form="Trefoil Knot">
+      <p>Gesture</p>
+    </section>
+    <section class="chapter" id="memory" data-label="Memory" data-form="Image Field">
+      <p>Memory</p>
+    </section>
+  </main>
+
+  <button id="activation" type="button" aria-label="Activate the experience">
+    <span>Danilo</span>
+    <small>click or scroll to enter</small>
+  </button>
+
+  <aside id="fallback" role="status">
+    <strong>Danilo</strong>
+    <span>This experience requires WebGL. Your browser is showing the still image fallback.</span>
+  </aside>
+
+  <nav id="portfolio-ui" aria-label="Experience chapters">
+    <a class="brand" href="#origin" aria-label="Back to origin">Danilo</a>
+    <div class="chapter-nav">
+      <a class="chapter-link active" href="#origin" data-chapter="0">
+        <span>01</span>
+        <b>Origin</b>
+      </a>
+      <a class="chapter-link" href="#structure" data-chapter="1">
+        <span>02</span>
+        <b>Structure</b>
+      </a>
+      <a class="chapter-link" href="#signal" data-chapter="2">
+        <span>03</span>
+        <b>Signal</b>
+      </a>
+      <a class="chapter-link" href="#memory" data-chapter="3">
+        <span>04</span>
+        <b>Memory</b>
+      </a>
+    </div>
+    <div class="chapter-meta" aria-live="polite">
+      <span id="active-form">Hopf Fibration</span>
+      <small id="active-theme">consciousness / fractals / intelligence / life</small>
+    </div>
+  </nav>
 
   <script type="module" src="index.js"></script>
 </body>
