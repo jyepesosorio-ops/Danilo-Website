@@ -28,6 +28,13 @@
   <div id="grain" aria-hidden="true"></div>
   <div id="vignette" aria-hidden="true"></div>
   <div id="edge-light" aria-hidden="true"></div>
+  <div id="fractal-field" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
   <div id="cursor" aria-hidden="true"></div>
 
   <main id="scroll-stage" aria-label="Danilo interactive portfolio">
@@ -40,23 +47,32 @@
     <section class="chapter" id="signal" data-label="Signal" data-form="Trefoil Knot">
       <p>Gesture</p>
     </section>
+    <section class="chapter work-chapter" id="works" data-label="Works" data-form="Moving Archive">
+      <div class="work-copy">
+        <span>Psiquis Universal</span>
+        <p>An orbital archive for animation, philosophy, altered perception, scientific imagination and visual essays. Hover bends the light. Click opens the work.</p>
+      </div>
+      <div id="work-grid" aria-label="Selected works">
+        <div class="work-orbit" aria-hidden="true"></div>
+      </div>
+    </section>
     <section class="chapter" id="memory" data-label="Memory" data-form="Image Field">
       <p>Memory</p>
     </section>
   </main>
 
   <button id="activation" type="button" aria-label="Activate the experience">
-    <span>Danilo</span>
-    <small>click or scroll to enter</small>
+    <span>Psiquis Universal</span>
+    <small>Ojo Sideral / click or scroll to enter</small>
   </button>
 
   <aside id="fallback" role="status">
-    <strong>Danilo</strong>
+    <strong>Ojo Sideral</strong>
     <span>This experience requires WebGL. Your browser is showing the still image fallback.</span>
   </aside>
 
   <nav id="portfolio-ui" aria-label="Experience chapters">
-    <a class="brand" href="#origin" aria-label="Back to origin">Danilo</a>
+    <a class="brand" href="#origin" aria-label="Back to origin">Ojo Sideral</a>
     <div class="chapter-nav">
       <a class="chapter-link active" href="#origin" data-chapter="0">
         <span>01</span>
@@ -70,8 +86,12 @@
         <span>03</span>
         <b>Signal</b>
       </a>
-      <a class="chapter-link" href="#memory" data-chapter="3">
+      <a class="chapter-link" href="#works" data-chapter="3">
         <span>04</span>
+        <b>Works</b>
+      </a>
+      <a class="chapter-link" href="#memory" data-chapter="4">
+        <span>05</span>
         <b>Memory</b>
       </a>
     </div>
@@ -80,6 +100,16 @@
       <small id="active-theme">consciousness / fractals / intelligence / life</small>
     </div>
   </nav>
+
+  <section id="work-detail" aria-live="polite" aria-label="Selected work detail">
+    <button id="detail-close" type="button" aria-label="Close selected work">Close</button>
+    <video id="detail-video" playsinline muted loop controls></video>
+    <div class="detail-text">
+      <span id="detail-kicker">Selected work</span>
+      <h2 id="detail-title">La Odisea Psicodélica</h2>
+      <p id="detail-description"></p>
+    </div>
+  </section>
 
   <script type="module" src="index.js"></script>
 </body>

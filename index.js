@@ -5,7 +5,7 @@ const IMAGE_SRC = 'cd823b61-05d2-4c20-b516-32d1cb2ca9b6.jpg';
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = window.matchMedia('(max-width: 820px)').matches;
 
-const N = prefersReducedMotion ? 2400 : isMobile ? 4200 : 6800;
+const N = prefersReducedMotion ? 1600 : isMobile ? 2600 : 3800;
 const NOISE_SPEED = prefersReducedMotion ? 0.000015 : 0.000055;
 const NOISE_STR = prefersReducedMotion ? 0.012 : 0.045;
 const MORPH_LERP = prefersReducedMotion ? 0.22 : 0.075;
@@ -18,16 +18,91 @@ const CHAPTERS = [
   { label: 'Origin', form: 'Hopf Fibration', theme: 'consciousness / linked fields' },
   { label: 'Structure', form: 'Klein Bottle', theme: 'fractals / impossible surface' },
   { label: 'Signal', form: 'Trefoil Knot', theme: 'intelligence / resolved gesture' },
+  { label: 'Works', form: 'Moving Archive', theme: 'animation / philosophy / natural intelligence' },
   { label: 'Memory', form: 'Image Field', theme: 'life / image as residue' },
+];
+
+const ODYSSEY_DESCRIPTION = `La Odisea Psicodélica es un cortometraje de cine experimental animado, desde su perspectiva intenta retratar los estados alterados de la consciencia. Este metraje pretende emplear el lenguaje audiovisual para hablar abiertamente de temas como las drogas, su regulación y la difusión de información relevante y actualizada. Con lo último se busca promover el ODS 16, que exige que hayan instituciones que garanticen la Paz y la Justicia, entendiendo la guerra como un fracaso de la humanidad y la guerra contra las drogas en Colombia como un atentado a la vida y la libertad.
+
+Describe la psicodelia como las manifestaciones del alma y el alma como el universo, atravesando un vestigio de la Historia o narrativa del Arte como una odisea sensible y natural, como estar bajo los efectos de la psilocibina.
+
+Esta obra tiene más de 2000 imágenes creadas por inteligencia natural, y cada imagen vale más que mil palabras, está llena de aforismos visuales, mucho Dadá y arte surreal.`;
+
+const WORKS = [
+  {
+    title: 'La Odisea Psicodélica',
+    file: 'La Odisea Psicodélica.mp4',
+    type: 'Experimental animated short',
+    year: 'Selected work',
+    description: ODYSSEY_DESCRIPTION,
+  },
+  {
+    title: 'Amo la naturaleza',
+    file: 'Animación Análoga (amo la naturaleza) ....mp4',
+    type: 'Analog animation',
+    year: 'Fragment',
+    description: 'Amo la naturaleza, con todos sus desastres e incertidumbres. Decirle sí a un segundo, es decirle que sí a toda la existencia.',
+  },
+  {
+    title: 'Neoexpresionismo Científico',
+    file: 'Neoexpresionismo Científico.mp4',
+    type: 'Moving study',
+    year: 'Archive',
+    description: 'Archivo audiovisual de Danilo: una pieza de animación experimental situada entre gesto, ciencia, filosofía visual y percepción expandida.',
+  },
+  {
+    title: 'Retratos Animados I',
+    file: 'Retratos Animados 1.mp4',
+    type: 'Animated portraits',
+    year: 'Archive',
+    description: 'Serie de retratos animados. El rostro aparece como campo psicológico, símbolo móvil y materia sensible.',
+  },
+  {
+    title: 'Retratos Animados II',
+    file: 'Retratos Animados 2.mp4',
+    type: 'Animated portraits',
+    year: 'Archive',
+    description: 'Continuación de la serie de retratos animados, pensada como una exploración de identidad, mutación y memoria.',
+  },
+  {
+    title: 'Animación Análoga',
+    file: 'Animación Análoga.mp4',
+    type: 'Analog animation',
+    year: 'Archive',
+    description: 'Animación análoga desde el archivo de Danilo. Una obra abierta para catalogar con más contexto curatorial en futuras iteraciones.',
+  },
+  {
+    title: 'Animación Análoga I',
+    file: 'Animación Análoga 1.mp4',
+    type: 'Analog animation',
+    year: 'Archive',
+    description: 'Estudio animado de la serie análoga. El sistema está preparado para ampliar esta ficha con premios, textos y proceso.',
+  },
+  {
+    title: 'Animación Análoga III',
+    file: 'Animación Análoga 3.mp4',
+    type: 'Analog animation',
+    year: 'Archive',
+    description: 'Pieza de archivo en movimiento. Puede crecer luego con créditos, fecha, exhibiciones y material complementario.',
+  },
+  {
+    title: 'Animación Análoga II',
+    file: 'Animación Análoga..mp4',
+    type: 'Analog animation',
+    year: 'Archive',
+    description: 'Fragmento de animación análoga. Una ficha escalable para integrar la dimensión filosófica, científica y artística del proyecto.',
+  },
 ];
 
 const PALETTE = [
   new THREE.Color(0xffffff),
-  new THREE.Color(0xffffff),
-  new THREE.Color(0xf6f8ff),
-  new THREE.Color(0xdce8ff),
-  new THREE.Color(0xffe4ee),
-  new THREE.Color(0xbddcff),
+  new THREE.Color(0xf4f7ff),
+  new THREE.Color(0xd6f4ff),
+  new THREE.Color(0x7dffbd),
+  new THREE.Color(0xdfff6b),
+  new THREE.Color(0x7fb6ff),
+  new THREE.Color(0xb88cff),
+  new THREE.Color(0xff7df2),
 ];
 
 const body = document.body;
@@ -38,8 +113,30 @@ const activationEl = document.getElementById('activation');
 const formEl = document.getElementById('active-form');
 const themeEl = document.getElementById('active-theme');
 const chapterLinks = [...document.querySelectorAll('.chapter-link')];
+const workGridEl = document.getElementById('work-grid');
+const detailEl = document.getElementById('work-detail');
+const detailCloseEl = document.getElementById('detail-close');
+const detailVideoEl = document.getElementById('detail-video');
+const detailTitleEl = document.getElementById('detail-title');
+const detailDescriptionEl = document.getElementById('detail-description');
+const detailKickerEl = document.getElementById('detail-kicker');
+let workCards = [];
+let experienceTicking = false;
+const galleryView = {
+  dragging: false,
+  startX: 0,
+  startY: 0,
+  dragX: 0,
+  dragY: 0,
+  targetX: 0,
+  targetY: 0,
+};
 
 if (prefersReducedMotion) body.classList.add('is-reduced-motion');
+renderWorkGallery();
+setupGalleryInteractions();
+setupExperienceObservers();
+updateDomExperience();
 
 if (!hasWebGL()) {
   body.classList.add('no-webgl', 'is-activated');
@@ -169,7 +266,7 @@ async function boot() {
     const rawScroll = getScrollProgress();
     smooth.scroll += (rawScroll - smooth.scroll) * (prefersReducedMotion ? 0.24 : 0.085);
     smooth.alpha += ((active ? 1 : 0.035) - smooth.alpha) * 0.06;
-    smooth.image = smoothstep(0.78, 1, smooth.scroll);
+    smooth.image = smoothstep(0.84, 1, smooth.scroll);
 
     updateChapter(smooth.scroll);
     composeTarget(shapes, target, smooth.scroll);
@@ -177,8 +274,10 @@ async function boot() {
     updateParticles(geometry, live, target, offsets, seeds, noise4D, ts, smooth.scroll, smooth.image);
     updateCamera(camera, mouse, smooth.scroll, ts);
 
-    points.rotation.y = Math.sin(ts * 0.00008) * 0.13 + smooth.scroll * 0.7;
-    points.rotation.x = Math.sin(ts * 0.000055) * 0.045 - smooth.scroll * 0.1;
+    const fractalPulse = 1 + Math.sin(smooth.scroll * Math.PI * 8) * 0.025;
+    points.scale.setScalar(fractalPulse + smooth.scroll * 0.22);
+    points.rotation.y = Math.sin(ts * 0.00008) * 0.13 + smooth.scroll * 1.25;
+    points.rotation.x = Math.sin(ts * 0.000055) * 0.045 - smooth.scroll * 0.16;
     material.uniforms.uTime.value = ts * 0.001;
     material.uniforms.uGlobalAlpha.value = smooth.alpha * (1 - smooth.image * 0.25);
     imageRevealEl.style.setProperty('--image-opacity', String(Math.max(0, (smooth.image - 0.34) / 0.66)));
@@ -216,7 +315,7 @@ async function boot() {
   }
 
   function updateChapter(scroll) {
-    const idx = Math.min(3, Math.floor(scroll * 4.02));
+    const idx = getCurrentChapterIndex();
     if (idx === currentChapter) return;
     currentChapter = idx;
     setChapterUi(idx);
@@ -224,8 +323,8 @@ async function boot() {
 }
 
 function composeTarget(shapes, target, scroll) {
-  const imageMix = smoothstep(0.76, 1, scroll);
-  const formT = clamp(scroll / 0.76, 0, 1) * 2;
+  const imageMix = smoothstep(0.84, 1, scroll);
+  const formT = clamp(scroll / 0.64, 0, 1) * 2;
   const from = Math.min(2, Math.floor(formT));
   const to = Math.min(2, from + 1);
   const local = easeInOutCubic(formT - from);
@@ -293,10 +392,11 @@ function applyHover(offsets, target, raycaster, mouse2D, camera) {
 
 function updateCamera(camera, mouse, scroll, elapsed) {
   const orbit = elapsed * (prefersReducedMotion ? 0.000015 : 0.000045);
-  const radius = 1.1 + scroll * 0.7;
-  const z = (isMobile ? 13.8 : 12.2) - scroll * 2.2;
-  const targetX = Math.sin(orbit) * radius + mouse.x * 0.72;
-  const targetY = Math.sin(orbit * 0.7) * 0.42 - mouse.y * 0.55 + scroll * 0.18;
+  const chapterPulse = Math.sin(scroll * Math.PI * 10) * 0.22;
+  const radius = 1.1 + scroll * 1.25 + chapterPulse;
+  const z = (isMobile ? 14.8 : 13.4) - scroll * (isMobile ? 4.4 : 5.7) + Math.cos(scroll * Math.PI * 8) * 0.18;
+  const targetX = Math.sin(orbit + scroll * 1.8) * radius + mouse.x * 0.72;
+  const targetY = Math.sin(orbit * 0.7 + scroll * 1.2) * 0.48 - mouse.y * 0.55 + scroll * 0.22;
 
   camera.position.x += (targetX - camera.position.x) * CAMERA_LERP;
   camera.position.y += (targetY - camera.position.y) * CAMERA_LERP;
@@ -338,10 +438,163 @@ function getScrollProgress() {
 
 function chooseColor() {
   const r = Math.random();
-  if (r < 0.72) return PALETTE[Math.floor(Math.random() * 3)];
-  if (r < 0.9) return PALETTE[3];
-  if (r < 0.97) return PALETTE[4];
-  return PALETTE[5];
+  if (r < 0.34) return PALETTE[Math.floor(Math.random() * 2)];
+  if (r < 0.52) return PALETTE[2];
+  if (r < 0.66) return PALETTE[3];
+  if (r < 0.78) return PALETTE[4];
+  if (r < 0.9) return PALETTE[5];
+  if (r < 0.97) return PALETTE[6];
+  return PALETTE[7];
+}
+
+function renderWorkGallery() {
+  if (!workGridEl) return;
+  workGridEl.innerHTML = `<div class="work-orbit" aria-hidden="true"></div>` + WORKS.map((work, idx) => {
+    const src = videoUrl(work.file);
+    return `
+      <button class="work-card" type="button" data-work="${idx}" aria-label="Open ${escapeHtml(work.title)}">
+        <video src="${src}" muted loop playsinline preload="metadata"></video>
+        <span class="work-card-text">
+          <span>${String(idx + 1).padStart(2, '0')} / ${escapeHtml(work.type)}</span>
+          <strong>${escapeHtml(work.title)}</strong>
+          <small>${escapeHtml(work.year)}</small>
+        </span>
+      </button>
+    `;
+  }).join('');
+}
+
+function setupGalleryInteractions() {
+  workCards = [...document.querySelectorAll('.work-card')];
+  workCards.forEach((card) => {
+    const idx = Number(card.dataset.work);
+    const video = card.querySelector('video');
+
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      card.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+      document.documentElement.style.setProperty('--light-x', `${event.clientX}px`);
+      document.documentElement.style.setProperty('--light-y', `${event.clientY}px`);
+    });
+
+    card.addEventListener('mouseenter', () => {
+      video.play().catch(() => {});
+    });
+
+    card.addEventListener('mouseleave', () => {
+      video.pause();
+    });
+
+    card.addEventListener('focus', () => {
+      video.play().catch(() => {});
+    });
+
+    card.addEventListener('blur', () => {
+      video.pause();
+    });
+
+    card.addEventListener('click', () => openWorkDetail(idx));
+  });
+
+  detailCloseEl.addEventListener('click', closeWorkDetail);
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeWorkDetail();
+  });
+}
+
+function openWorkDetail(idx) {
+  const work = WORKS[idx];
+  if (!work) return;
+  detailVideoEl.src = videoUrl(work.file);
+  detailTitleEl.textContent = work.title;
+  detailKickerEl.textContent = `${work.type} / ${work.year}`;
+  detailDescriptionEl.textContent = work.description;
+  body.classList.add('detail-open');
+  detailVideoEl.play().catch(() => {});
+}
+
+function closeWorkDetail() {
+  body.classList.remove('detail-open');
+  detailVideoEl.pause();
+}
+
+function setupExperienceObservers() {
+  const schedule = () => {
+    if (experienceTicking) return;
+    experienceTicking = true;
+    requestAnimationFrame(() => {
+      experienceTicking = false;
+      updateDomExperience();
+    });
+  };
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pointermove', (event) => {
+    document.documentElement.style.setProperty('--light-x', `${event.clientX}px`);
+    document.documentElement.style.setProperty('--light-y', `${event.clientY}px`);
+  }, { passive: true });
+}
+
+function updateDomExperience() {
+  const scroll = getScrollProgress();
+  const chapter = getCurrentChapterIndex();
+  setChapterUi(chapter);
+  body.classList.toggle('is-in-works', chapter === 3);
+  updateGalleryMotion();
+}
+
+function getCurrentChapterIndex() {
+  const ids = ['origin', 'structure', 'signal', 'works', 'memory'];
+  const marker = window.innerHeight * 0.5;
+  let active = 0;
+  ids.forEach((id, idx) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    if (section.getBoundingClientRect().top <= marker) active = idx;
+  });
+  return active;
+}
+
+function updateGalleryMotion() {
+  if (!workGridEl) return;
+  if (!workCards.length) workCards = [...document.querySelectorAll('.work-card')];
+  if (!workCards.length) return;
+
+  const workSection = document.getElementById('works');
+  const rect = workSection.getBoundingClientRect();
+  const progress = clamp((window.innerHeight * 0.8 - rect.top) / (rect.height + window.innerHeight * 0.4), 0, 1);
+  const orbit = workGridEl.querySelector('.work-orbit');
+
+  document.documentElement.style.setProperty('--work-progress', progress.toFixed(4));
+  document.documentElement.style.setProperty('--fractal-zoom', String((0.2 + progress * 0.8).toFixed(4)));
+  document.documentElement.style.setProperty('--fractal-rot', `${(progress * 140).toFixed(3)}deg`);
+
+  if (orbit) {
+    orbit.style.setProperty('--orbit-x', `${Math.sin(progress * Math.PI * 2) * 60}px`);
+    orbit.style.setProperty('--orbit-y', `${Math.cos(progress * Math.PI * 2.6) * 44}px`);
+  }
+
+  workCards.forEach((card) => {
+    const cardRect = card.getBoundingClientRect();
+    const cardCenter = cardRect.top + cardRect.height * 0.5;
+    const distance = Math.abs(cardCenter - window.innerHeight * 0.5) / window.innerHeight;
+    card.classList.toggle('is-awake', distance < 0.42);
+  });
+}
+
+function videoUrl(file) {
+  return `videos/${file.split('/').map(encodeURIComponent).join('/')}`;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
 }
 
 function generateHopf(count) {
